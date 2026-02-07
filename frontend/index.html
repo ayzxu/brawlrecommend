@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brawl Draft Recommender</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Brawl Draft Recommender</h1>
+        <p>Local draft assistant for ranked pick suggestions.</p>
+      </header>
+
+      <section class="card">
+        <h2>Backend</h2>
+        <label>
+          API Base URL
+          <input id="apiBase" type="text" value="http://127.0.0.1:8000" />
+        </label>
+        <div class="row">
+          <button id="healthBtn">Ping /health</button>
+          <button id="mapsBtn">Load maps</button>
+          <button id="brawlersBtn">Load brawlers (local)</button>
+          <button id="brawlersApiBtn">Load brawlers (API)</button>
+        </div>
+        <pre id="healthOutput" class="output"></pre>
+      </section>
+
+      <section class="card">
+        <h2>Draft Inputs</h2>
+        <div class="grid">
+          <label>
+            Map ID
+            <input id="mapId" type="number" value="101" />
+          </label>
+          <label>
+            Pick Order (1-6)
+            <input id="pickOrder" type="number" min="1" max="6" value="3" />
+          </label>
+          <label>
+            Ally Picks (comma-separated ids)
+            <input id="allyPicks" type="text" placeholder="1,2" />
+          </label>
+          <label>
+            Enemy Picks (comma-separated ids)
+            <input id="enemyPicks" type="text" placeholder="3" />
+          </label>
+          <label>
+            Bans (comma-separated ids)
+            <input id="bans" type="text" placeholder="10,11" />
+          </label>
+        </div>
+
+        <label class="block">
+          Roster JSON (optional)
+          <textarea
+            id="rosterJson"
+            rows="6"
+            placeholder='{"brawlers":[{"brawler_id":1,"power_level":11,"star_power":true,"gadget":true,"hypercharge":false}]}'
+          ></textarea>
+        </label>
+
+        <button id="recommendBtn" class="primary">Get Recommendations</button>
+      </section>
+
+      <section class="card">
+        <h2>Response</h2>
+        <pre id="recommendOutput" class="output"></pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
